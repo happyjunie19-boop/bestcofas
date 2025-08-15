@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lil💌</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #333;
+      overflow: hidden;
+    }
+
+    .letter {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 30px;
+      max-width: 600px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      font-size: 18px;
+      line-height: 1.6;
+      position: relative;
+    }
+
+    .line {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInUp 0.8s forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h1 {
+      text-align: center;
+      margin-top: 0;
+      color: #ff4e88;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #777;
+    }
+
+    /* Hati melayang */
+    .heart {
+      position: fixed;
+      font-size: 20px;
+      animation: floatUp 4s linear forwards;
+    }
+    @keyframes floatUp {
+      to {
+        transform: translateY(-800px);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="letter">
+    <h1>💌 Best CoFas Eveeer</h1>
+    <div id="content"></div>
+    <div class="footer">Terima kasih udah jadi bagian dari cerita indah ini ❤️</div>
+  </div>
+
+  <script>
+    const lines = [
+      "Hillowww Kak Tisaaa, Kak Davinaaa 💖",
+      "Timakaci banyaaak udah sabar dan tulus ikhlas nemenin anak-anak Poerby15. Kak Tisa sama Kak Davina juga selalu senyum terus, cantik-cantik, bikin betahhh hehe😍",
+      "Kak Davina sama Kak Tisa pasti pernah capek juga ngadepin kita, tapi tetep semangat ngasih yang terbaikkk.",
+      "Semoga kita semua bisa terus bareng-bareng, bahkan sampai nanti yaaaa.... di perkuliahan, pertemanan, pendidikan, pokoknya semuaaa semoga selalu baik dan dilancarkan.",
+      "Semangat terus yaaa Kak Tisa dan Kak Davinaaa! 🤍✨"
+    ];
+
+    const contentEl = document.getElementById('content');
+    lines.forEach((line, idx) => {
+      const p = document.createElement('p');
+      p.className = 'line';
+      p.style.animationDelay = `${idx * 1.5}s`;
+      p.textContent = line;
+      contentEl.appendChild(p);
+    });
+
+    // Efek hati melayang
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = ['❤','💗','💖'][Math.floor(Math.random()*3)];
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.top = window.innerHeight + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+    setInterval(createHeart, 800);
+  </script>
+</body>
+</html>
